@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kortex Notebook Copilot</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <h1>Kortex Notebook Copilot</h1>
+        <p>Side Panel 模式 · NotebookLM 风格研究工作台</p>
+      </header>
+
+      <section class="card">
+        <h2>Source</h2>
+        <div class="meta" id="source-meta">还未抓取来源</div>
+        <div class="meta selected" id="selection-meta">未检测到选中文本</div>
+        <div class="actions">
+          <button id="capture-page">抓取当前页面</button>
+          <button id="clear-source" class="ghost">清空</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Ask</h2>
+        <textarea id="question" rows="5" placeholder="例如：总结这页内容的核心观点，并给出三条可执行建议"></textarea>
+        <div class="actions">
+          <button id="run-ask">生成回答</button>
+          <button id="template" class="ghost">填入模板</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Answer</h2>
+        <pre id="answer">等待提问...</pre>
+        <div class="actions">
+          <button id="copy-answer" class="ghost">复制答案</button>
+          <button id="export-note" class="ghost">导出笔记.md</button>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="sidepanel.js"></script>
+  </body>
+</html>

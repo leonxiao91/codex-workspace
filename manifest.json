@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Kortex Notebook Copilot",
+  "description": "抓取当前网页内容，按 NotebookLM 风格进行提问、提纲与笔记整理。",
+  "version": "0.2.0",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "downloads",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_title": "Open Kortex Copilot"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
